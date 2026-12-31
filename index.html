@@ -1,184 +1,908 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lincohn Kangethe | Information Systems Audit, Nairobi</title>
-<meta name="description" content="Lincohn (Linc) Kangethe works in information systems audit, IT governance, risk and compliance in Nairobi.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#eef3f4;--card:#fff;--ink:#10233f;--soft:#4c5d73;--rule:#cbd9de;--red:#c22b3a;--teal:#0b7a75;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--paper:#0c1829;--card:#14243a;--ink:#eaf1f5;--soft:#a9bacb;--rule:#2a3f5a;--red:#ff7b84;--teal:#55d0c5}}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:66rem;margin:auto;padding:0 1.25rem}
-a{color:inherit;text-underline-offset:.25em;text-decoration-color:var(--red)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-header{margin:1.25rem 0;padding:clamp(3rem,9vw,7rem) clamp(1.5rem,5vw,4rem);border-radius:2rem;color:#fff;background:#10233f radial-gradient(circle at var(--x,80%) var(--y,20%),#0b7a75,transparent 55%)}
-h1{font-size:clamp(3rem,10vw,7rem);line-height:.95;letter-spacing:-.03em}
-header p{max-width:34rem;margin:1.5rem 0 2rem;font-size:1.25rem;color:#d5e4ea}
-nav{display:flex;gap:.75rem;flex-wrap:wrap}
-nav a{padding:.7rem 1.4rem;border-radius:99px;border:1px solid #ffffff66;text-decoration:none;transition:.2s}
-nav a:hover{background:#fff;color:#10233f}
-section{padding:3.5rem 0}
-h2{font-size:2rem;margin-bottom:1.5rem}
-ul{list-style:none;padding:0}
-h3{font-size:1.15rem;line-height:1.3;margin-bottom:.4rem}
-li p{color:var(--soft)}
-.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
-button{font:inherit;cursor:pointer;padding:.45rem 1.1rem;border-radius:99px;border:1px solid var(--rule);background:none;color:inherit}
-button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
-.grid li{background:var(--card);padding:1.5rem;border-radius:1rem;border:1px solid var(--rule);transition:transform .2s,border-color .2s}
-.grid li:hover{transform:translateY(-4px);border-color:var(--teal)}
-.grid li[hidden]{display:none}
-.grid h3::before{content:"✓";display:block;color:var(--red);font-size:1.6rem}
-.time{border-left:2px solid var(--teal)}
-.time li{position:relative;padding:0 0 2rem 1.75rem}
-.time li::before{content:"";position:absolute;left:-8px;top:.3rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--red)}
-footer{margin-bottom:2rem;padding:2.5rem;border-radius:1.5rem;background:var(--card);border:1px solid var(--rule);font-size:1.3rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
-header{position:relative;overflow:hidden;isolation:isolate}
-header canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.ticker{overflow:hidden;white-space:nowrap;padding:1rem 0;border-block:1px solid var(--rule);font-size:1.4rem;color:var(--teal)}
-.ticker div{display:inline-block;animation:roll 30s linear infinite}
-.ticker:hover div{animation-play-state:paused}
-.ticker span{padding:0 1.5rem}
-@keyframes roll{to{transform:translateX(-50%)}}
-.in{animation:rise .7s ease backwards}
-@keyframes rise{from{opacity:0;translate:0 40px}}
-@media(prefers-reduced-motion:reduce){.in,.ticker div{animation:none}.ticker{white-space:normal}.ticker span+span.copy,.copy{display:none}}
-.time .pts{margin-top:.75rem}.time .pts li{padding:0 0 .4rem 1.25rem}.time .pts li::before{content:"✓";width:auto;height:auto;border:0;background:none;left:0;top:0;color:var(--red)}
-.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:1.25rem;padding:.8rem max(1.25rem,calc(50vw - 33rem));background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:blur(12px);flex-wrap:wrap}
-.bar b{margin-right:auto;font-size:1.3rem}.bar a{text-decoration:none}.bar a:hover{color:var(--teal)}
-.prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--red))}
-section{scroll-margin-top:4rem}
-header{min-height:75vh;display:flex;flex-direction:column;justify-content:center}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;padding:2.5rem 0}
-.stats div{padding:1.5rem;border-radius:1.25rem;background:linear-gradient(135deg,#10233f,#0b7a75);color:#fff}
-.stats strong{display:block;font-size:3.5rem;line-height:1}
-.certs{display:flex;flex-wrap:wrap;gap:.75rem}
-.certs li{padding:.8rem 1.2rem;background:var(--card);border:1px solid var(--rule);border-radius:99px;transition:.2s}
-.certs li:hover{border-color:var(--red);transform:scale(1.05)}
-:root[data-theme=light]{--paper:#eef3f4;--card:#fff;--ink:#10233f;--soft:#4c5d73;--rule:#cbd9de;--red:#c22b3a;--teal:#0b7a75;color-scheme:light}
-:root[data-theme=dark]{--paper:#0c1829;--card:#14243a;--ink:#eaf1f5;--soft:#a9bacb;--rule:#2a3f5a;--red:#ff7b84;--teal:#55d0c5;color-scheme:dark}
-.me{width:11rem;height:11rem;border-radius:50%;object-fit:cover;border:4px solid #55d0c5;margin-bottom:1.5rem}
-h1,h2,.stats strong,.bar b{font-family:Fraunces,Georgia,serif;font-weight:600}
-body{background-image:radial-gradient(40rem 40rem at 0 20%,#0b7a7522,transparent),radial-gradient(40rem 40rem at 100% 70%,#c22b3a18,transparent);background-attachment:fixed}
-header{align-items:center;text-align:center;box-shadow:0 30px 70px -30px #0b7a75}
-header nav{justify-content:center}
-header::after{content:"";position:absolute;inset:-40%;z-index:-2;background:conic-gradient(from 0deg,#10233f,#0b7a75,#3b2a6b,#8d2f45,#10233f);filter:blur(70px);animation:aurora 24s linear infinite}
-@keyframes aurora{to{rotate:1turn}}
-header h1{background:linear-gradient(100deg,#fff 30%,#8ff0e5,#ffd1a8,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s ease-in-out infinite alternate;padding-bottom:.1em}
-@keyframes shine{to{background-position:100% 0}}
-section>h2{text-align:center;font-size:clamp(2rem,5vw,3rem)}
-section>h2::after{content:"";display:block;width:4rem;height:4px;margin:.75rem auto 0;border-radius:9px;background:linear-gradient(90deg,var(--teal),var(--red))}
-.filters,.certs{justify-content:center}
-.grid li,.time>li{box-shadow:0 18px 40px -28px #10233f}
-.grid li{background:radial-gradient(18rem circle at var(--mx,-50%) var(--my,-50%),#0b7a7533,transparent),var(--card)}
-.time{border:0}
-.time>li{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:1rem;padding:1.5rem 1.75rem;margin-bottom:1.25rem}
-.time>li::before{display:none}
-@media(prefers-reduced-motion:reduce){header::after,header h1{animation:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Lincohn Kangethe | Information Systems Audit, Cybersecurity, Technology Risk and AI Security Research">
+
+  <title>Lincohn Kangethe | Cybersecurity & AI Security</title>
+
+  <style>
+    :root {
+      --bg: #080e1a;
+      --card: #111d30;
+      --text: #f2f7fc;
+      --muted: #b6c5d7;
+      --accent: #65e0cc;
+      --border: #31445c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    body.light {
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --text: #10243b;
+      --muted: #40576e;
+      --accent: #006c63;
+      --border: #c9d7e2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 72px;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .theme-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 110px 0 90px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1.05;
+      letter-spacing: -3px;
+      max-width: 900px;
+      margin: 20px 0;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.2rem;
+      max-width: 720px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061521;
+      border-color: var(--accent);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 90px;
+    }
+
+    .section-label {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    section h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin: 15px 0 25px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 750px;
+      margin-bottom: 35px;
+    }
+
+    /* CARDS */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .card-label {
+      color: var(--accent);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    /* EXPERIENCE */
+
+    .timeline {
+      display: grid;
+      gap: 25px;
+    }
+
+    .job {
+      border-left: 3px solid var(--accent);
+      padding-left: 25px;
+    }
+
+    .job h3 {
+      margin: 0;
+    }
+
+    .job .company {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .job ul {
+      color: var(--muted);
+      padding-left: 20px;
+    }
+
+    .job li {
+      margin-bottom: 8px;
+    }
+
+    /* CERTIFICATIONS */
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 45px;
+      border-radius: 22px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav-inner {
+        min-height: 65px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px;
+        font-size: 1rem;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.6rem, 10vw, 4rem);
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        text-align: center;
+        width: 100%;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .grid,
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .contact-box {
+        padding: 25px;
+      }
+
+      .job {
+        padding-left: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="bar"><b>LK</b><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#contact">Contact</a><button type="button" id="theme">Theme</button><i class="prog"></i></div>
-<main>
-<header>
-<canvas aria-hidden="true"></canvas>
-<img class="me" src="photo.jpg" alt="Lincohn Kangethe" onerror="this.remove()">
-<h1>Lincohn Kangethe</h1>
-<p>I audit information systems and help financial institutions understand their technology risk. Based in Nairobi.</p>
-<nav>
-<a href="#skills">See my skills</a>
-<a href="https://linkedin.com/in/lincohn-kangethe">LinkedIn</a>
-<a href="https://lincwrites.netlify.app">Read Linc Writes</a>
-</nav>
-</header>
-<div class="ticker"><div><span>AI training</span><span>Agentic AI design</span><span>IT audit</span><span>SOC 2</span><span>Cloud security</span><span>Cloud FinOps</span><span>PCI DSS</span><span>Third party risk</span><span>AI risk</span><span>Resilience</span><span class="copy" aria-hidden="true">AI training</span><span class="copy" aria-hidden="true">Agentic AI design</span><span class="copy" aria-hidden="true">IT audit</span><span class="copy" aria-hidden="true">SOC 2</span><span class="copy" aria-hidden="true">Cloud security</span><span class="copy" aria-hidden="true">Cloud FinOps</span><span class="copy" aria-hidden="true">PCI DSS</span><span class="copy" aria-hidden="true">Third party risk</span><span class="copy" aria-hidden="true">AI risk</span><span class="copy" aria-hidden="true">Resilience</span></div></div>
 
-<div class="stats"><div><strong data-n="50">50</strong>plus clients served at Deloitte</div><div><strong data-n="5">5</strong>industries: banking, insurance, retail, automotive and NGOs</div><div><strong data-n="3">3</strong>ISO Lead Auditor certifications</div></div>
-<section>
-<h2>Experience</h2>
-<ul class="time">
-<li><h3>Senior Officer, Information Systems Audit</h3><p>Sidian Bank, from December 2026</p><ul class="pts"><li>Information systems audit across retail banking, agency banking, mobile channels and cards.</li></ul></li>
-<li><h3>Business Analyst, IT Governance, Risk and Compliance</h3><p>Deloitte East Africa, Controls and Internal Audit</p><ul class="pts"><li>Worked with over 50 clients across banking, insurance, retail, automotive and NGOs, including multi country engagements.</li><li>Led audits and tested IT general controls, change management and infrastructure.</li><li>Audited tier 1 and tier 2 Kenyan banks, including KYC work, PCI DSS reviews and fraud cases.</li><li>Performed quality assurance on financial management and reporting system implementations.</li><li>Built or updated ICT risk frameworks, reviewed risk registers and RCSAs, tracked KRIs and prepared risk reports.</li><li>Reviewed penetration test reports, EDR, DLP and AI risk, and investigated security incidents.</li><li>Carried out business continuity and disaster recovery setup and testing.</li><li>Ran cloud governance and cost reviews, vendor management and third party risk assessments.</li><li>Handled proposals, engagement budgets and client management.</li></ul></li>
-<li><h3>Trainer</h3><p>Young Scientists Kenya, September to December 2023</p></li>
-</ul>
-</section>
+  <!-- NAVIGATION -->
 
-<section id="skills">
-<h2>What I work on</h2>
-<div class="filters" role="group" aria-label="Filter skills"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="grc" aria-pressed="false">GRC</button><button type="button" data-f="cloud" aria-pressed="false">Cloud</button><button type="button" data-f="tech" aria-pressed="false">Technical</button><button type="button" data-f="ai" aria-pressed="false">AI</button></div>
-<ul class="grid">
-<li data-c="ai"><h3>AI training</h3><p>Practical training for teams on using AI safely, including AI risk and governance.</p></li>
-<li data-c="ai"><h3>Agentic AI design</h3><p>Designing AI agents for business workflows, with clear controls and human oversight.</p></li>
-<li data-c="grc"><h3>IT audit and controls</h3><p>IT general controls, change management, audit leadership and system implementation quality assurance for financial management and reporting systems.</p></li>
-<li data-c="grc"><h3>Governance and risk management</h3><p>ICT risk frameworks, risk registers, RCSA reviews, KRI tracking and periodic risk reporting.</p></li>
-<li data-c="grc"><h3>Compliance and assurance</h3><p>SOC 2, PCI DSS reviews, KYC work and fraud cases arising in audits.</p></li>
-<li data-c="grc"><h3>Third party and vendor risk</h3><p>Vendor management, third party risk management and security tool assessments.</p></li>
-<li data-c="cloud"><h3>Cloud security</h3><p>Security and governance of cloud environments, including cloud governance reviews.</p></li>
-<li data-c="cloud"><h3>Cloud FinOps</h3><p>Usage and spend analysis, forecasting, resource tagging, rightsizing, autoscaling and reserved capacity recommendations.</p></li>
-<li data-c="tech"><h3>Infrastructure reviews</h3><p>Windows Server, Unix, Oracle, PostgreSQL, Aurora and Huawei GaussDB.</p></li>
-<li data-c="tech"><h3>Security and resilience</h3><p>Penetration test report reviews, incident investigation, EDR, DLP, AI risk, business continuity and disaster recovery testing.</p></li>
-<li data-c="grc"><h3>Advisory and delivery</h3><p>Multi country advisory engagements, IT system implementation projects, proposals, budgets and client management.</p></li>
-</ul>
-</section>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
 
-<section>
-<h2>Education</h2>
-<ul class="time">
-<li><h3>MSc Cybersecurity and Digital Forensics</h3><p>Open University of Kenya, in progress</p></li>
-<li><h3>BSc Computer Science</h3><p>Egerton University</p></li>
-</ul>
-</section>
+      <a href="#home" class="logo">LK<span>.</span></a>
 
-<section>
-<h2>Writing</h2>
-<p>I write about governance, risk and technology with an East African lens at <a href="https://lincwrites.netlify.app">Linc Writes</a>.</p>
-</section>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰ Menu
+      </button>
 
-<section id="certs">
-<h2>Certifications</h2>
-<ul class="certs"><li>ISO/IEC 27001 Lead Auditor</li><li>ISO/IEC 27701 Lead Auditor</li><li>ISO/IEC 42001 Lead Auditor</li><li>AWS Certified Cloud Practitioner</li><li>Oracle Cloud Infrastructure Foundations</li><li>AWS Educate Cloud FinOps Foundations</li><li>IIAS AI Security Fundamentals</li><li>arcX Threat Intelligence Analyst</li><li>PMI Agile and Predictive Project Management</li><li>CISA (in progress)</li></ul>
-</section>
-<footer id="contact">Want to talk audit, risk or technology? <a href="https://linkedin.com/in/lincohn-kangethe">Message me on LinkedIn</a>.</footer>
-</main>
-<script>
-const h=document.querySelector('header');
-h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--x',e.clientX-r.left+'px');h.style.setProperty('--y',e.clientY-r.top+'px')});
-const b=document.querySelectorAll('[data-f]');
-b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));document.querySelectorAll('[data-c]').forEach(c=>c.hidden=x.dataset.f!=='all'&&c.dataset.c!==x.dataset.f)});
-</script>
-<script>
-(()=>{
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const c=document.querySelector('canvas'),g=c.getContext('2d');
-const size=()=>{c.width=c.offsetWidth;c.height=c.offsetHeight};size();addEventListener('resize',size);
-const p=Array.from({length:55},()=>({x:Math.random(),y:Math.random(),u:(Math.random()-.5)/900,v:(Math.random()-.5)/900}));
-(function draw(){
-g.clearRect(0,0,c.width,c.height);g.fillStyle='#8ff0e5';
-p.forEach((a,i)=>{a.x=(a.x+a.u+1)%1;a.y=(a.y+a.v+1)%1;
-const x=a.x*c.width,y=a.y*c.height;g.beginPath();g.arc(x,y,2,0,7);g.fill();
-p.slice(i+1).forEach(b=>{const d=Math.hypot(x-b.x*c.width,y-b.y*c.height);
-if(d<130){g.strokeStyle=`rgba(143,240,229,${(1-d/130)*.4})`;g.beginPath();g.moveTo(x,y);g.lineTo(b.x*c.width,b.y*c.height);g.stroke()}})});
-requestAnimationFrame(draw)})();
-const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('li,footer,h2').forEach(el=>o.observe(el));
-})();
-</script>
-<script>
-const root=document.documentElement;
-document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark'};
-addEventListener('scroll',()=>{document.querySelector('.prog').style.width=scrollY/(root.scrollHeight-innerHeight)*100+'%'},{passive:true});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=+e.target.dataset.n;let k=0;const t=setInterval(()=>{e.target.textContent=++k;if(k>=n)clearInterval(t)},1200/n)}));
-document.querySelectorAll('[data-n]').forEach(x=>io.observe(x));}
-</script>
-<script>
-document.querySelectorAll('.grid li').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
-</script>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">AI Research</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+
+        <button class="theme-btn" id="themeToggle" type="button">
+          ☀ Theme
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+
+    <div class="hero" id="home">
+      <div class="container">
+
+        <div class="eyebrow">
+          Nairobi, Kenya | Information Systems Audit
+        </div>
+
+        <h1>
+          Making technology
+          <span>safer, smarter,</span>
+          and more accountable.
+        </h1>
+
+        <p>
+          I'm <strong>Lincohn Kangethe</strong>, an information
+          systems audit professional working at the intersection
+          of cybersecurity, technology risk, governance and
+          emerging AI systems.
+        </p>
+
+        <div class="buttons">
+          <a href="#contact" class="btn btn-primary">
+            Let's Connect
+          </a>
+
+          <a href="#experience" class="btn">
+            Explore My Work
+          </a>
+
+          <a href="https://lincwrites.netlify.app"
+             class="btn"
+             target="_blank"
+             rel="noopener noreferrer">
+            Read My Writing
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="container">
+
+        <div class="section-label">01 / About</div>
+
+        <h2>Technology assurance with a practical perspective.</h2>
+
+        <p class="section-intro">
+          I help organizations understand how technology risks
+          affect their operations, controls and decisions.
+          My experience spans financial services and cross-industry
+          advisory, with a growing research focus on the security
+          and trustworthiness of AI systems.
+        </p>
+
+        <div class="grid">
+
+          <div class="card">
+            <div class="card-label">Industry Experience</div>
+            <h3>50+ Clients</h3>
+            <p>
+              Engagements across banking, insurance, retail,
+              automotive and NGOs during my work at Deloitte.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Technology Assurance</div>
+            <h3>Audit to Implementation</h3>
+            <p>
+              IT controls, infrastructure reviews, cloud governance,
+              vendor risk and business continuity.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Research Direction</div>
+            <h3>Secure AI Systems</h3>
+            <p>
+              Exploring the evaluation of AI agents and their
+              behavior in security-sensitive environments.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERTISE -->
+
+    <section id="expertise">
+      <div class="container">
+
+        <div class="section-label">02 / Expertise</div>
+
+        <h2>What I Work On</h2>
+
+        <p class="section-intro">
+          A blend of assurance, technical review and responsible
+          technology adoption.
+        </p>
+
+        <div class="grid">
+
+          <div class="card">
+            <div class="card-label">Governance</div>
+            <h3>IT Audit & Controls</h3>
+            <p>
+              IT general controls, change management,
+              infrastructure reviews and implementation assurance.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Risk</div>
+            <h3>Technology GRC</h3>
+            <p>
+              ICT risk frameworks, risk registers, RCSAs,
+              KRIs, compliance and third-party risk.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Security</div>
+            <h3>Cybersecurity & Resilience</h3>
+            <p>
+              Security assessments, penetration test report
+              reviews, incident investigations and recovery testing.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Cloud</div>
+            <h3>Cloud Governance & FinOps</h3>
+            <p>
+              Cloud security reviews, cost analysis,
+              resource optimization and governance.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Emerging Technology</div>
+            <h3>AI Risk & Governance</h3>
+            <p>
+              AI-related risks, controls, oversight and
+              assurance for intelligent systems.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">AI Innovation</div>
+            <h3>AI Training & Agent Design</h3>
+            <p>
+              Exploring AI training and agent-assisted workflows
+              with human oversight and appropriate controls.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section id="experience">
+      <div class="container">
+
+        <div class="section-label">03 / Career</div>
+
+        <h2>Professional Experience</h2>
+
+        <div class="timeline">
+
+          <div class="job">
+            <h3>Senior Officer, Information Systems Audit</h3>
+            <p class="company">Sidian Bank | From December 2026</p>
+
+            <ul>
+              <li>
+                Information systems audit across retail banking,
+                agency banking, mobile channels and cards.
+              </li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <h3>
+              Business Analyst, IT Governance,
+              Risk & Compliance
+            </h3>
+
+            <p class="company">
+              Deloitte East Africa | Controls and Internal Audit
+            </p>
+
+            <ul>
+              <li>
+                Worked on engagements across banking, insurance,
+                retail, automotive and NGO sectors.
+              </li>
+
+              <li>
+                Tested IT general controls, change management
+                and infrastructure.
+              </li>
+
+              <li>
+                Supported financial system implementation assurance.
+              </li>
+
+              <li>
+                Reviewed technology risk frameworks,
+                vendor risks and cloud governance.
+              </li>
+
+              <li>
+                Contributed to proposals, engagement budgets
+                and client management.
+              </li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <h3>Trainer</h3>
+            <p class="company">
+              Young Scientists Kenya | September–December 2023
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- AI RESEARCH -->
+
+    <section id="research">
+      <div class="container">
+
+        <div class="section-label">04 / AI & Research</div>
+
+        <h2>Exploring the Next Frontier of Digital Trust.</h2>
+
+        <p class="section-intro">
+          My research interests combine cybersecurity,
+          digital forensics and AI assurance.
+          The projects below represent research directions
+          rather than completed or published work.
+        </p>
+
+        <div class="grid">
+
+          <div class="card">
+            <div class="card-label">AI Security Research</div>
+
+            <h3>Security Evaluation for AI Agents</h3>
+
+            <p>
+              Exploring benchmarks for evaluating how AI agents
+              respond to security-sensitive tasks,
+              incomplete evidence and misleading information.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Applied AI</div>
+
+            <h3>Human-Centered AI Workflows</h3>
+
+            <p>
+              Exploring agent-assisted planning, coordination,
+              audit and proposal workflows with human review.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">AI Governance</div>
+
+            <h3>Trustworthy AI Systems</h3>
+
+            <p>
+              Interested in the governance, accountability
+              and security controls needed for responsible
+              organizational AI adoption.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+      <div class="container">
+
+        <div class="section-label">05 / Credentials</div>
+
+        <h2>Education & Certifications</h2>
+
+        <div class="cert-grid">
+
+          <div class="card">
+            <h3>Education</h3>
+
+            <p>
+              <strong>MSc Cybersecurity and Digital Forensics</strong>
+              <br>
+              Open University of Kenya
+              <br>
+              In Progress
+            </p>
+
+            <br>
+
+            <p>
+              <strong>BSc Computer Science</strong>
+              <br>
+              Egerton University
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Professional Certifications</h3>
+
+            <p>
+              ISO/IEC 27001 Lead Auditor
+              <br>
+              ISO/IEC 27701 Lead Auditor
+              <br>
+              ISO/IEC 42001 Lead Auditor
+              <br>
+              AWS Certified Cloud Practitioner
+              <br>
+              Oracle Cloud Infrastructure Foundations
+              <br>
+              AWS Educate Cloud FinOps Foundations
+              <br>
+              IIAS AI Security Fundamentals
+              <br>
+              arcX Threat Intelligence Analyst
+              <br>
+              PMI Agile and Predictive Project Management
+              <br>
+              CISA (In Progress)
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+      <div class="container">
+
+        <div class="contact-box">
+
+          <div class="section-label">06 / Connect</div>
+
+          <h2>
+            Let's Talk About Secure,
+            Trustworthy Technology.
+          </h2>
+
+          <p class="section-intro">
+            Interested in information systems audit,
+            AI security, technology governance or
+            research collaboration?
+            I'd be glad to connect.
+          </p>
+
+          <div class="buttons">
+
+            <a
+              href="https://linkedin.com/in/lincohn-kangethe"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary">
+              Connect on LinkedIn
+            </a>
+
+            <a
+              href="https://lincwrites.netlify.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn">
+              Read Linc Writes
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Lincohn Kangethe.
+      Built for clarity, accessibility and trust.
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Mobile navigation
+
+    function closeMenu() {
+      navLinks.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰ Menu";
+    }
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("active");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      menuToggle.textContent = isOpen
+        ? "✕ Close"
+        : "☰ Menu";
+    });
+
+    // Close menu after selecting a link
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    // Close menu using Escape
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+
+    // Close menu when resizing to desktop
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 700) {
+        closeMenu();
+      }
+    });
+
+    // Dark / light mode
+
+    themeToggle.addEventListener("click", function () {
+      document.body.classList.toggle("light");
+
+      const isLight = document.body.classList.contains("light");
+
+      themeToggle.textContent = isLight
+        ? "☾ Dark Mode"
+        : "☀ Light Mode";
+    });
+
+    // Automatic copyright year
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
